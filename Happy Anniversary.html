@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Anniversary — Open Me</title>
+  <style>
+    :root{ --pink:#ff6b9a; --red:#d62839; --cream:#fff7ea; }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg,var(--red) 0%, #ff8aa6 50%, var(--pink) 100%);
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+    }
+
+    /* floating hearts */
+    .hearts {position:fixed; inset:0; pointer-events:none;}
+    .heart{position:absolute; width:28px; height:28px; transform:translateY(0) scale(1);
+      opacity:0.9; animation:rise linear infinite; background:transparent;}
+    @keyframes rise{
+      from{ transform: translateY(40vh) scale(0.75); opacity:0 }
+      20%{ opacity:0.9 }
+      to{ transform: translateY(-140vh) scale(1.35); opacity:0 }
+    }
+
+    /* stage */
+    .stage{ position:relative; width:500px; max-width:95vw; height:520px; display:flex; align-items:center; justify-content:center;}
+
+    /* envelope */
+    .envelope{
+      width:440px; height:260px; background:linear-gradient(180deg,#fff 0%, #fff0e6 100%);
+      border-radius:6px; position:relative; box-shadow:0 10px 30px rgba(0,0,0,0.25); cursor:pointer;
+      transition: transform .35s cubic-bezier(.2,.9,.2,1);
+      overflow:visible;
+    }
+    .envelope:hover{ transform:translateY(-6px) }
+
+    /* flap */
+    .flap{
+      position:absolute; left:0; right:0; top:0; height:0;
+      border-left:220px solid transparent; border-right:220px solid transparent;
+      border-bottom:120px solid #d94b57;
+      transform-origin:50% 0%; transition: transform .6s cubic-bezier(.2,.9,.2,1);
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    }
+    .envelope.open .flap{ transform:translateY(-70px) rotateX(180deg); }
+
+    /* body of envelope */
+    .body{
+      position:absolute; left:0; right:0; bottom:0; height:160px;
+      background:linear-gradient(180deg,#ffdede 0%, #fff 100%);
+      border-bottom-left-radius:6px; border-bottom-right-radius:6px; padding:16px;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* seal */
+    .seal{
+      position:absolute; left:50%; transform:translateX(-50%);
+      top:74px; width:70px; height:70px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--red); color:white; font-weight:700;
+      box-shadow:0 6px 18px rgba(0,0,0,0.18);
+      font-size:24px;
+    }
+
+    /* paper */
+    .paper{
+      width:400px; height:480px; background:linear-gradient(180deg, #fff 0%, #fffefc 100%);
+      position:absolute; top:20px; transform-origin:top center; border-radius:6px;
+      box-shadow:0 14px 30px rgba(0,0,0,0.18);
+      transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .4s;
+      display:flex; flex-direction:column; padding:28px; opacity:0; pointer-events:none;
+    }
+    /* lowered so top stays visible */
+    .envelope.open .paper{ transform: translateY(-200px) rotateX(0deg); opacity:1; pointer-events:auto }
+    .paper.closed{ transform:translateY(20px) rotateX(8deg); opacity:0 }
+
+    /* letter */
+    .letter-title{ font-family: 'Georgia', serif; font-size:24px; color:#b21f2d; margin:0 0 12px 0; text-align:center }
+    .letter-body{ flex:1; color:#333; line-height:1.6; font-size:16px; white-space:pre-line; overflow-y:auto; padding-right:6px }
+    .letter-sign{ text-align:right; margin-top:14px; font-weight:600; font-size:16px }
+
+    /* hint */
+    .hint{ position:absolute; bottom:-40px; left:50%; transform:translateX(-50%);
+      color:#fff; font-size:14px; text-shadow:0 2px 6px rgba(0,0,0,0.25) }
+
+    /* responsive */
+    @media (max-width:480px){
+      .envelope{ width:94%; height:220px; }
+      .flap{ border-left:47% solid transparent; border-right:47% solid transparent; border-bottom:100px solid #d94b57; }
+      .paper{ width:90%; height:70%; padding:20px; font-size:15px }
+      .envelope.open .paper{ transform: translateY(-160px) rotateX(0deg); } /* lowered more for mobile */
+      .letter-body{ font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="stage" role="main">
+    <div class="envelope" id="envelope" tabindex="0" aria-label="Clickable envelope. Press Enter or Space to open">
+      <div class="flap" aria-hidden="true"></div>
+      <div class="seal">❤</div>
+      <div class="body"></div>
+
+      <article class="paper closed" id="paper" aria-hidden="true">
+        <h1 class="letter-title">To My Love,</h1>
+        <div class="letter-body" id="letterBody">
+Today marks another beautiful year of us, another chapter written with laughter, late-night talks, and quiet mornings. You make ordinary moments feel like a warm glow that never fades. 
+
+I know I can be stubborn sometimes, but all throughout the 3 years that we’ve been together, thank you for choosing to stay even during the days and times that I am too hard to love and understand. I know I don’t say this often, but I appreciate you and your efforts. I may not show it or say it a lot, but please know that I always notice the little things you do for us, and I carry them in my heart.
+
+Thank you for being my partner, my friend, and my home. I love you more than words on this page can hold. You are my safe place, my greatest blessing, and the person I want to keep choosing every single day. 
+
+Happy anniversary, my love! I hope you liked this simple gift that I prepared for you, because it comes straight from my heart.
+        </div>
+        <div class="letter-sign">— Yours always</div>
+      </article>
+    </div>
+    <div class="hint">Click the envelope to open the letter ✉️</div>
+  </main>
+
+  <script>
+    // floating hearts
+    const heartsContainer = document.querySelector('.hearts');
+    const colors = ['#fff7ea','#ffe6f0','#ffd6e0','#fff0f6'];
+    for(let i=0;i<18;i++){
+      const h = document.createElement('div');
+      h.className='heart';
+      const size = Math.random()*26 + 16;
+      h.style.width = h.style.height = size+'px';
+      h.style.left = Math.random()*100 + '%';
+      h.style.top = (60 + Math.random()*40) + '%';
+      const duration = 8 + Math.random()*12;
+      h.style.animationDuration = duration+'s';
+      h.style.animationDelay = (-Math.random()*duration) + 's';
+      h.innerHTML = `
+        <svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+          <path d="M12 21s-7-4.438-9.243-7.243C-0.243 10.514 1.045 6.5 4.757 5.243 7.229 4.39 9.5 5.178 12 7.5c2.5-2.322 4.771-3.11 7.243-2.257 3.712 1.257 5 5.27 1.243 8.514C19 16.562 12 21 12 21z" fill="${colors[Math.floor(Math.random()*colors.length)]}"></path>
+        </svg>`;
+      heartsContainer.appendChild(h);
+    }
+
+    const envelope = document.getElementById('envelope');
+    const paper = document.getElementById('paper');
+    let open = false;
+
+    function toggleEnvelope(){
+      open = !open;
+      envelope.classList.toggle('open', open);
+      paper.classList.toggle('closed', !open);
+      paper.setAttribute('aria-hidden', !open);
+    }
+
+    envelope.addEventListener('click', toggleEnvelope);
+    envelope.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleEnvelope(); }
+    });
+  </script>
+</body>
+</html>
